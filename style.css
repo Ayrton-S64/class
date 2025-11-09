@@ -24,6 +24,31 @@
     --border: #FFE3F5;
 }
 
+/* --------------------------------------------------------------------------
+   Easy theme controls (non-destructive)
+   - Clients can change the theme by editing these values only.
+   - These variables map to the existing palette and do NOT change colors
+     used elsewhere unless the client updates them.
+ -------------------------------------------------------------------------- */
+:root {
+    /* Primary mapped value (change this to quickly swap brand) */
+    --theme-primary: var(--primary);
+    --theme-primary-rgb: var(--primary-rgb);
+
+    /* Accent (secondary) */
+    --theme-accent: var(--accent);
+
+    /* Subtle accent (use for soft backgrounds) */
+    --theme-accent-weak: rgba(var(--primary-rgb), 0.10);
+
+    /* Text/background shortcuts */
+    --theme-bg: var(--background);
+    --theme-text: var(--text-primary);
+
+    /* Decorative sizes */
+    --accent-shape-size: 120%;
+}
+
 /* ==========================================================================
    Base Styles
    ========================================================================== */
@@ -273,6 +298,32 @@ section h2::after {
     border-radius: 2px;
 }
 
+/* Decorative dot for section titles - subtle and sophisticated */
+section h2::before {
+    content: "";
+    position: absolute;
+    left: -1.4rem;
+    top: 0.15rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--theme-primary);
+    box-shadow: 0 6px 18px rgba(var(--theme-primary-rgb, 255,88,190), 0.12);
+    transform-origin: center;
+    opacity: 0.95;
+}
+
+/* soft float animation for tiny accents */
+@keyframes floatAccent {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+section h2::before {
+    animation: floatAccent 6s ease-in-out infinite;
+}
+
 /* About Me Section */
 section#about-me {
     position: relative;
@@ -288,38 +339,31 @@ section#about-me p {
     max-width: 800px;
 }
 
+/* Elegant, subtle accents for About section */
 section#about-me::before {
     content: "";
     position: absolute;
-    width: 140%;
-    height: 140%;
-    background: linear-gradient(120deg, 
-        var(--primary-lighter) 0%,
-        var(--primary-light) 40%,
-        transparent 70%);
-    z-index: -1;
-    left: -20%;
-    top: 50%;
-    transform: translateY(-50%);
-    border-radius: 60% 40% 40% 60% / 50% 40% 60% 50%;
-    opacity: 0.6;
+    width: 90%;
+    height: 80%;
+    left: -10%;
+    top: 10%;
+    background: radial-gradient(closest-side, var(--theme-accent-weak), transparent 60%);
+    border-radius: 40% 60% 55% 45% / 45% 55% 50% 50%;
+    z-index: -2;
+    opacity: 0.65;
 }
 
 section#about-me::after {
     content: "";
     position: absolute;
-    width: 120%;
-    height: 130%;
-    background: linear-gradient(-60deg, 
-        var(--primary-light) 20%,
-        var(--primary-lighter) 50%,
-        transparent 80%);
-    z-index: -2;
-    right: -40%;
-    top: 40%;
-    transform: rotate(15deg);
-    border-radius: 40% 60% 50% 50% / 40% 50% 50% 60%;
-    opacity: 0.4;
+    width: 60%;
+    height: 60%;
+    right: -5%;
+    bottom: -10%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), var(--primary-light));
+    border-radius: 50% 40% 60% 40% / 50% 50% 40% 60%;
+    z-index: -3;
+    opacity: 0.35;
 }
 
 /* Projects Section */
@@ -328,52 +372,34 @@ section#projects {
     padding: 5rem 0;
 }
 
+/* Subtle, sophisticated accents for Projects section */
 section#projects::before {
     content: "";
     position: absolute;
-    width: 140vw;
-    height: 100%;
-    background: linear-gradient(120deg,
-        var(--primary-lighter) 0%,
-        var(--primary-light) 50%,
-        transparent 100%);
+    width: 70%;
+    height: 60%;
+    left: -5%;
+    top: 10%;
+    background: radial-gradient(closest-side, var(--theme-accent-weak), transparent 55%);
+    border-radius: 50% 40% 60% 40% / 50% 60% 40% 50%;
     z-index: -2;
-    left: -20%;
-    top: 0;
-    transform-origin: center;
-    transform: rotate(-12deg);
-    opacity: 0.8;
+    opacity: 0.6;
 }
 
 section#projects::after {
     content: "";
     position: absolute;
-    width: 120vw;
-    height: 90%;
-    background: linear-gradient(150deg,
-        transparent 0%,
-        var(--primary-light) 50%,
-        var(--primary-lighter) 100%);
-    border-radius: 30% 70% 70% 30% / 30% 70% 30% 70%;
+    width: 60%;
+    height: 50%;
+    right: -5%;
+    bottom: -5%;
+    background: linear-gradient(180deg, transparent, var(--primary-light));
+    border-radius: 40% 60% 40% 60% / 45% 50% 45% 50%;
     z-index: -1;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(-8deg);
-    opacity: 0.7;
-    animation: morphBackground 15s ease-in-out infinite alternate;
+    opacity: 0.28;
 }
 
-@keyframes morphBackground {
-    0% {
-        border-radius: 30% 70% 70% 30% / 30% 70% 30% 70%;
-    }
-    50% {
-        border-radius: 70% 30% 30% 70% / 70% 30% 70% 30%;
-    }
-    100% {
-        border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
-    }
-}
+/* Removed morphing animation - accents are now subtle and static for stability */
 
 .projects-grid {
     display: grid;
@@ -381,6 +407,22 @@ section#projects::after {
     gap: 5rem 3rem;
     margin: 0 auto;
     max-width: 1200px;
+}
+
+/* Subtle floating blob behind projects grid for visual interest */
+.projects-grid::before {
+    content: "";
+    position: absolute;
+    left: 2%;
+    top: -8%;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle at 30% 30%, rgba(var(--theme-primary-rgb,255,88,190),0.14), transparent 50%);
+    filter: blur(22px);
+    z-index: -3;
+    border-radius: 50%;
+    animation: floatAccent 10s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .project-card {
@@ -555,18 +597,19 @@ section#certifications {
     padding: 4rem 0;
 }
 
+/* Certifications accent - subtle slanted ribbon */
 section#certifications::after {
     content: "";
     position: absolute;
-    width: 150%;
-    height: 100%;
-    background-color: var(--primary-light);
-    opacity: 0.5;
-    z-index: -1;
+    width: 120%;
+    height: 60%;
     left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+    top: 10%;
+    transform: translateX(-50%) rotate(-6deg);
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), var(--primary-light));
+    z-index: -1;
+    border-radius: 12% 88% 88% 12% / 20% 40% 60% 80%;
+    opacity: 0.28;
 }
 
 .certifications-container {
@@ -576,6 +619,23 @@ section#certifications::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+/* Slim angled accent for certifications - subtle ribbon edge */
+.certifications-container::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 36%;
+    left: -4%;
+    top: 8%;
+    background: linear-gradient(180deg, rgba(var(--theme-primary-rgb,255,88,190),0.10), transparent);
+    transform: rotate(-6deg);
+    z-index: -2;
+    border-radius: 6px;
+    filter: blur(4px);
+    pointer-events: none;
+    animation: floatAccent 12s ease-in-out infinite;
 }
 
 .certification-item {
@@ -742,6 +802,15 @@ section#certifications::after {
     section#about-me::after {
         width: 140%;
         right: -50%;
+    }
+}
+
+/* Tone down or hide floating accents on small screens to avoid clutter */
+@media (max-width: 768px) {
+    section h2::before,
+    .projects-grid::before,
+    .certifications-container::before {
+        display: none;
     }
 }
 
