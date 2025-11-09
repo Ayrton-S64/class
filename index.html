@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#cover">
+                <img src="/assets/brand.svg" alt="Maria Nunes" width="80">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText"
+                aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active text-light" href="#about-me">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="#">WORK</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="#">CERTIFICATIONS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light" href="#">CONTACT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section id="cover">
+        <div class="cover-image-wrapper">
+            <div class="cover-image-container">
+                <img src="assets/brand.svg" alt="" height="160px">
+            </div>
+        </div>
+        <div class="cover-info-container">
+            <div class="">
+                <div class="cover-header ps-3 mx-3 pb-5">
+                    <h1 class="mb-4">Maria Nunez</h1>
+                    <h2 class="fw-semibold">Small ideas can make<br>big things happen.</h2>
+                </div>
+                <p class="mb-4 lead mx-3">Want to know more about my experience?<br>Take a look at more of my work here.
+                </p>
+                <div class="py-2 d-flex justify-content-around">
+                    <a class="icon-link" href="">
+                        <img src="assets/square-behance.svg" alt="" height="46px">
+                    </a>
+                    <a class="icon-link" href="">
+                        <img src="assets/instagram.svg" alt="" height="46px">
+                    </a>
+                    <a class="icon-link" href="">
+                        <img src="assets/linkedin.svg" alt="" height="46px">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main>
+        <section id="about-me">
+            <h2>About me</h2>
+            <p>
+                Hi! I’m María Núñez, a graphic design student with a big passion for creative storytelling, branding,
+                and playful design. I believe in the power of visuals to express emotions, spark curiosity, and connect
+                people — especially when words fall short
+            </p>
+            <p>
+                Originally from Peru and now based in Toronto, my work blends vibrant cultural influences with fresh,
+                modern ideas. I love experimenting with illustration, typography, and packaging, always aiming to design
+                with intention and joy.
+            </p>
+            <p>
+                Whether it's a poster, an app interface, or a logo, I enjoy creating pieces that feel alive and speak
+                for themselves. I'm still growing as a designer, but I’m not afraid to explore, get messy, and learn
+                along the way.<br>Let’s create something bold and meaningful!!
+            </p>
+        </section>
+        <section id="projects">
+            <h2 class="mb-4">Projects</h2>
+            <div class="gallery py-4">
+                <div><img src="assets/project1.png" alt=""></div>
+                <div><img src="assets/project2.png" alt=""></div>
+                <div><img src="assets/project3.png" alt=""></div>
+                <div><img src="assets/project4.png" alt=""></div>
+                <div><img src="assets/project5.png" alt=""></div>
+                <div><img src="assets/project6.png" alt=""></div>
+            </div>
+        </section>
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="gallery py-4">
+                <div class="border border-black"><img src="assets/certificado1.png" alt=""></div>
+                <div class="border border-black"><img src="assets/certificado2.png" alt=""></div>
+                <div class="border border-black"><img src="assets/certificado3.png" alt=""></div>
+            </div>
+        </section>
+        <section id="contact-me">
+            <h2>Contact Me</h2>
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <p class="col-8">
+                        I’m always open to new projects, creative collaborations, or just a good design conversation.
+                        Feel free to reach out — I’d love to hear from you!
+                    </p>
+                </div>
+                <div class="row text-center">
+                    <h4 class="h-2 col-12 fw-semibold">rfleuver@hotmail.fr</h4>
+                </div>
+            </div>
+            <div class="">
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name">
+                    </div>
+                    <div class="mb-5">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="mt-4 btn rounded-pill !h3">SUBMIT</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="text-center mt-5 py-3">
+        <img class="mt-1 mb-3" src="/assets/brand.svg" alt="Maria Nuñes" width="100">
+        <p class="text-center m-0">Small ideas can make big things happen</p>
+        <p class="text-center">© 2025 María Núñez · Portfolio & dreams in progress.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

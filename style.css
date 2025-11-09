@@ -1,0 +1,357 @@
+/* ==========================================================================
+   CSS Variables & Theme Configuration
+   ========================================================================== */
+
+:root {
+    /* Brand Colors */
+    --primary: #FF58BE;
+    --primary-lighter: #FEF1FA;
+    --primary-light: #FFE3F5;
+    --background: #f6f6f6;
+    
+    /* Typography Colors */
+    --text-primary: #2B1F47;
+    --text-secondary: #EFF0FE;
+    
+    /* Interactive Elements */
+    --button-bg: #876FE5;
+    --button-hover: #705ac8;
+    --button-text: #EFF0FE;
+    
+    /* Accent & Decorative */
+    --accent: #FF58BE;
+    --border: #FFE3F5;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.navbar-toggler, .navbar-toggler:hover {
+    background-color: transparent !important; 
+    border: none !important;
+    color: white !important;
+}
+
+/* ==========================================================================
+   Bootstrap Overrides
+   ========================================================================== */
+
+/* Button Overrides */
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: var(--button-text) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--button-hover) !important;
+    border-color: var(--button-hover) !important;
+    color: var(--button-text) !important;
+}
+
+/* Background Utilities */
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-light {
+    background-color: var(--primary-light) !important;
+}
+
+/* Text Utilities */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Border Utilities */
+.border-primary {
+    border-color: var(--border) !important;
+}
+
+/* ==========================================================================
+   Hero/Cover Section
+   ========================================================================== */
+
+#cover {
+    padding-top: 180px;
+    display: grid;
+    grid-template-columns: 3fr 4fr;
+}
+
+#cover .cover-info-container {
+    >div {
+        width: fit-content;
+    }
+}
+
+.cover-image-wrapper {
+    display: grid;
+    place-items: center;
+    margin-top: -80px;
+}
+
+.cover-image-container {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+
+    img {
+        width: auto;
+        height: auto;
+        min-width: 300px;
+        max-width: 450px;
+        object-fit: contain;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        cursor: pointer;
+        width: 160%;
+        height: 260%;
+        background-color: var(--primary-light);
+        border-radius: 100%;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-53%, -50%);
+    }
+}
+
+/* Cover Section Media Queries */
+@media (max-width: 992px) {
+    #cover {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 120px;
+        text-align: center;
+    }
+
+    #cover .cover-info-container > div {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .cover-image-wrapper {
+        margin-top: 0;
+        order: -1;
+    }
+
+    .cover-image-container {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+
+        img {
+            width: 100%;
+            min-width: 250px;
+            max-width: 400px;
+            height: auto;
+        }
+
+        &::after {
+            width: 140%;
+            height: 200%;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    #cover {
+        padding-top: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cover-image-container {
+        max-width: 90%;
+
+        &::after {
+            width: 120%;
+            height: 160%;
+        }
+    }
+}
+
+/* ==========================================================================
+   Main Layout
+   ========================================================================== */
+
+main {
+    padding-top: 200px;
+    padding-inline: 20vw;
+    overflow: hidden;
+    gap: 250px;
+    display: grid;
+
+    section:empty {
+        background-color: antiquewhite;
+    }
+}
+
+/* ==========================================================================
+   Section Styles
+   ========================================================================== */
+
+/* About Me Section */
+section#about-me {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        cursor: pointer;
+        width: 110vw;
+        height: 180%;
+        background-color: var(--primary-light);
+        border-radius: 100%;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Projects Section */
+section#projects {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        cursor: pointer;
+        width: 120vw;
+        height: 80%;
+        background-color: var(--primary-light);
+        border-radius: 100%;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%)
+        rotate(-15deg);
+    }
+}
+
+/* Certifications Section */
+section#certifications {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        cursor: pointer;
+        width: 150vw;
+        height: 120%;
+        background-color: var(--primary-light);
+        border-radius: 100%;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%)
+        rotate(5deg);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        cursor: pointer;
+        width: 130vw;
+        height: 120%;
+        background-color: var(--primary-light);
+        border-radius: 100%;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%)
+        rotate(-10deg);
+    }
+}
+
+/* Gallery Component */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px 60px;
+    margin: 0 auto;
+
+    img {
+        width: 100%;
+        min-width: 200px;
+        height: auto;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+    }
+}
+
+/* Gallery Responsive Layout */
+@media (max-width: 992px) {
+    .gallery {
+        gap: 60px 40px;
+        max-width: 800px;
+    }
+}
+
+@media (max-width: 576px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 450px;
+        
+        img {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+input,
+textarea {
+    background-color: var(--primary-light) !important;
+    border: none !important;
+    border-radius: 0px !important;
+}
+
+button {
+    background-color: var(--button-bg) !important;
+    color: var(--button-text) !important;
+
+    &:hover {
+        background-color: var(--button-hover) !important;
+    }
+}
+
+form button {
+    display: block !important;
+    margin-inline: auto !important;
+    width: auto !important;
+    padding-inline: 2rem !important;
+    font-size: larger !important;
+}
+
